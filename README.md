@@ -22,6 +22,10 @@ ajout de la valeur reactive via un observable et modification de cette derniere 
 ajout d'une fonction pour ajouter une tache
 remplacement de la fonction getTasks() par un observable
 
+## 2 nd partie : 
+
+Le lazy loading permet de charger les modules de manière asynchrone, ce qui permet de charger les modules de manière plus efficace.
+les components sont correctement structurés et organisés(/page et /components).
 
 
 ## Development server

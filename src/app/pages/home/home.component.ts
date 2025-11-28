@@ -1,17 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ZardButtonComponent } from 'src/app/components/ui/button/button.component';
 import { ZardCardComponent } from 'src/app/components/ui/card/card.component';
-import { TaskService, TaskType } from 'src/app/services/taskService';
-import { Observable } from 'rxjs';
+import { TaskComponent } from 'src/app/components/task/task.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
     CommonModule,
-    ZardButtonComponent,
     ZardCardComponent,
+    TaskComponent
   ],
   template: `
     <div class="container mx-auto p-8 flex justify-center items-center min-h-[80vh]">
@@ -22,29 +20,14 @@ import { Observable } from 'rxjs';
           <p class="text-neutral-600 dark:text-neutral-400">
             HOME
           </p>
-          <h2>Task List</h2>
-          @if (tasks) {
-            <ul>
-              @for (task of tasks | async; track task.id) {
-                <li>{{ task.title }}</li>
-              }
-            </ul>
-          } @else {
-            <p>No tasks available.</p>
-          }
-          <button z-button class="w-full" (click)="taskService.addTask({title: 'test', description: 'test', status: 'pending'})">Ajouter une tache</button>
+          <app-task></app-task>
         </div>
       </z-card>
     </div>
   `,
-  styles: []
 })
-export class HomeComponent {
-  taskService: TaskService = inject(TaskService);
+export class HomeComponent {}
 
-  tasks = this.taskService.taskObservable;
-
-}
 
 
 
