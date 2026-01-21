@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ZardButtonComponent } from 'src/app/components/ui/button/button.component';
@@ -9,6 +9,7 @@ import { LucideAngularModule, Trash2, Edit, Star } from 'lucide-angular';
 @Component({
   selector: 'app-task',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     FormsModule,
